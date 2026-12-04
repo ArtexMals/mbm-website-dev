@@ -2,8 +2,6 @@ const motion = matchMedia("(prefers-reduced-motion: reduce)");
 const hero = document.querySelector(".hero-stage");
 const route = document.querySelector("#route");
 const tabs = [...route.querySelectorAll('[role="tab"]')];
-const shortcuts = document.querySelector(".supply-links");
-const shortcutLinks = [...shortcuts.querySelectorAll("a")];
 const twoRowTabs = matchMedia("(max-width: 560px)");
 const dialog = document.querySelector("#route-photo-dialog");
 let photoTrigger;
@@ -14,10 +12,6 @@ function selectStage(index, focus = false) {
     tab.setAttribute("aria-selected", String(selected));
     tab.tabIndex = selected ? 0 : -1;
     document.getElementById(tab.getAttribute("aria-controls")).hidden = !selected;
-  });
-  shortcutLinks.forEach((link) => {
-    if (link.hash === `#${tabs[index].dataset.stage}`) link.setAttribute("aria-current", "true");
-    else link.removeAttribute("aria-current");
   });
   if (focus) tabs[index].focus();
 }
@@ -37,20 +31,14 @@ tabs.forEach((tab, index) => {
   });
 });
 
-function openStage(hash, focus = false) {
-  const index = tabs.findIndex((tab) => `#${tab.dataset.stage}` === hash);
+function openStageFromHash() {
+  const index = tabs.findIndex((tab) => `#${tab.dataset.stage}` === location.hash);
   if (index < 0) return;
   selectStage(index);
-  if (focus) tabs[index].focus({ preventScroll: true });
   route.scrollIntoView();
 }
-addEventListener("hashchange", () => openStage(location.hash));
-shortcuts.addEventListener("click", (event) => {
-  const link = event.target.closest("a");
-  if (!link || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-  if (link.hash === location.hash || event.detail === 0) openStage(link.hash, event.detail === 0);
-});
-openStage(location.hash);
+addEventListener("hashchange", openStageFromHash);
+openStageFromHash();
 
 route.querySelectorAll(".gallery-photo").forEach((button) => {
   button.addEventListener("click", () => {
