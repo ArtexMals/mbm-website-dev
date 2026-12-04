@@ -92,8 +92,10 @@
     if (reducedMotion.matches) return;
     const { width, height } = canvas.getBoundingClientRect();
     const density = Math.min(devicePixelRatio, 2);
-    canvas.width = Math.round(width * density);
-    canvas.height = Math.round(height * density);
+    const pixelWidth = Math.round(width * density);
+    const pixelHeight = Math.round(height * density);
+    if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+    if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
 
     const birth = performance.now();
     const immediateSparks = Math.ceil(sparks * .28);
