@@ -2,6 +2,9 @@ const motion = matchMedia("(prefers-reduced-motion: reduce)");
 const hero = document.querySelector(".hero-stage");
 const route = document.querySelector("#route");
 const tabs = [...route.querySelectorAll('[role="tab"]')];
+const shortcuts = document.querySelector(".supply-links");
+const shortcutLinks = [...shortcuts.querySelectorAll("a")];
+const twoRowTabs = matchMedia("(max-width: 560px)");
 const dialog = document.querySelector("#route-photo-dialog");
 let photoTrigger;
 
@@ -12,7 +15,10 @@ function selectStage(index, focus = false) {
     tab.tabIndex = selected ? 0 : -1;
     document.getElementById(tab.getAttribute("aria-controls")).hidden = !selected;
   });
-  route.style.setProperty("--stage-progress", index / (tabs.length - 1));
+  shortcutLinks.forEach((link) => {
+    if (link.hash === `#${tabs[index].dataset.stage}`) link.setAttribute("aria-current", "true");
+    else link.removeAttribute("aria-current");
+  });
   if (focus) tabs[index].focus();
 }
 
@@ -22,6 +28,7 @@ tabs.forEach((tab, index) => {
     let next;
     if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
     else if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+    else if (twoRowTabs.matches && ["ArrowUp", "ArrowDown"].includes(event.key)) next = (index + 2) % tabs.length;
     else if (event.key === "Home") next = 0;
     else if (event.key === "End") next = tabs.length - 1;
     else return;
@@ -30,19 +37,20 @@ tabs.forEach((tab, index) => {
   });
 });
 
-function syncHash() {
-  const index = tabs.findIndex((tab) => `#${tab.dataset.stage}` === location.hash);
+function openStage(hash, focus = false) {
+  const index = tabs.findIndex((tab) => `#${tab.dataset.stage}` === hash);
   if (index < 0) return;
   selectStage(index);
+  if (focus) tabs[index].focus({ preventScroll: true });
   route.scrollIntoView();
 }
-addEventListener("hashchange", syncHash);
-document.querySelector(".supply-links").addEventListener("click", (event) => {
+addEventListener("hashchange", () => openStage(location.hash));
+shortcuts.addEventListener("click", (event) => {
   const link = event.target.closest("a");
-  if (link?.hash === location.hash) syncHash();
+  if (!link || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+  if (link.hash === location.hash || event.detail === 0) openStage(link.hash, event.detail === 0);
 });
-syncHash();
-if (!tabs.some((tab) => tab.getAttribute("aria-selected") === "true")) selectStage(0);
+openStage(location.hash);
 
 route.querySelectorAll(".gallery-photo").forEach((button) => {
   button.addEventListener("click", () => {
