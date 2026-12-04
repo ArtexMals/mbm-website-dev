@@ -446,6 +446,11 @@ body:has(.photo-dialog[open]) { overflow: hidden; }
   .gallery-photo:not(.gallery-feature) { aspect-ratio: 1.27; }
   .photo-label { left: .55rem; bottom: .55rem; font-size: .74rem; }
   .request-inner { grid-template-columns: minmax(0, 1fr); }
+  .contact-actions { margin-inline: auto; }
+  .footer-company { justify-content: center; text-align: center; }
+  .footer-links { justify-content: center; }
+  .footer-links a { justify-content: center; text-align: center; }
+
 }
 @media (max-width: 560px) {
   .footer-links { display: grid; }
