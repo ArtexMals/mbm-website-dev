@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>МБМ — уголь и поставки</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="mark" href="#main" aria-label="МБМ, на главную">МБМ<span>.</span></a>
+      <nav aria-label="Навигация">
+        <a href="#catalog">Продукция</a>
+        <a href="#route">Поставки</a>
+        <a href="#request">Контакты</a>
+      </nav>
+      <div class="header-contacts">
+        <a class="header-phone" href="tel:+88888888888" aria-label="Позвонить: +8 888 888 88 88"><img class="phone-icon" src="phone.svg" width="17" height="17" alt=""><span>+8 888 888 88 88</span></a>
+        <a class="header-max" href="https://max.ru/" aria-label="Открыть сайт MAX"><img src="max-mark.svg" width="18" height="18" alt=""> <span>MAX</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="shell hero-stage">
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit"></div>
+          <img class="hero-coal" src="coal.webp" width="1260" height="945" alt="" fetchpriority="high">
+        </div>
+        <div class="hero-copy">
+          <h1 id="headline">Уголь оптом<br>с доставкой</h1>
+          <p>Антрацит и длиннопламенный уголь.<br>Работаем в Крыму и на материке.</p>
+          <a class="button button-copper" href="#request">Обсудить поставку <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="supply-links" aria-label="Возможности поставки">
+      <div class="shell supply-links-inner">
+        <a href="#storage">Склад в Крыму <span aria-hidden="true">↓</span></a>
+        <a href="#transport">Авто и вагоны <span aria-hidden="true">↓</span></a>
+        <a href="#packing">Фасовка угля <span aria-hidden="true">↓</span></a>
+      </div>
+    </nav>
+
+    <section id="catalog" class="catalog" aria-labelledby="catalog-title">
+      <div class="shell">
+        <div class="section-intro">
+          <h2 id="catalog-title">Марки угля</h2>
+          <p>Две основные марки. Фракцию и характеристики конкретной партии уточняем по телефону.</p>
+        </div>
+        <fieldset class="grade-picker">
+          <legend class="sr-only">Выберите марку угля</legend>
+          <input type="radio" name="grade" id="grade-anthracite" value="Антрацит" checked>
+          <label for="grade-anthracite">Антрацит</label>
+          <input type="radio" name="grade" id="grade-coal" value="Длиннопламенный уголь">
+          <label for="grade-coal">Длиннопламенный уголь</label>
+
+          <article class="product anthracite" aria-labelledby="anthracite-title">
+            <figure class="specimen">
+              <img src="anthracite.webp" width="1100" height="734" alt="Образцы антрацита с блестящими гранями" loading="lazy">
+              <figcaption>Иллюстрация образца</figcaption>
+            </figure>
+            <div class="product-info">
+              <h3 id="anthracite-title">Антрацит</h3>
+              <p>Плотный уголь с блестящими гранями и высоким содержанием связанного углерода.</p>
+              <dl class="specs">
+                <div><dt>Фракция</dt><dd>По запросу</dd></div>
+                <div><dt>Зольность и влажность</dt><dd>Уточняются по партии</dd></div>
+                <div><dt>Упаковка</dt><dd>Фасовка по согласованию</dd></div>
+              </dl>
+              <a class="text-action" href="#request">Обсудить поставку <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="product steam-coal" aria-labelledby="coal-title">
+            <figure class="specimen">
+              <img src="catalog.webp" width="1100" height="620" alt="Образец длиннопламенного угля" loading="lazy">
+              <figcaption>Иллюстрация образца</figcaption>
+            </figure>
+            <div class="product-info">
+              <h3 id="coal-title">Длиннопламенный уголь</h3>
+              <p>Каменный уголь марки Д. При подборе партии учитываем назначение, фракцию и требования к топливу.</p>
+              <dl class="specs">
+                <div><dt>Фракция</dt><dd>По запросу</dd></div>
+                <div><dt>Теплота сгорания</dt><dd>Уточняется по партии</dd></div>
+                <div><dt>Упаковка</dt><dd>Фасовка по согласованию</dd></div>
+              </dl>
+              <a class="text-action" href="#request">Обсудить поставку <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </fieldset>
+      </div>
+    </section>
+
+    <section id="route" class="route" aria-labelledby="route-title">
+      <div class="shell route-content">
+        <div class="section-intro">
+          <h2 id="route-title">Как идёт поставка</h2>
+          <p>Посмотрите этапы от добычи до отгрузки покупателю.</p>
+        </div>
+        <div class="route-tabs" role="tablist" aria-label="Этапы поставки">
+          <button type="button" id="tab-source" role="tab" aria-selected="true" aria-controls="panel-source" data-stage="source" tabindex="0">
+            <span class="route-tab-number" aria-hidden="true">01</span><span>Добыча</span>
+          </button>
+          <button type="button" id="tab-packing" role="tab" aria-selected="false" aria-controls="panel-packing" data-stage="packing" tabindex="-1">
+            <span class="route-tab-number" aria-hidden="true">02</span><span>Фасовка</span>
+          </button>
+          <button type="button" id="tab-transport" role="tab" aria-selected="false" aria-controls="panel-transport" data-stage="transport" tabindex="-1">
+            <span class="route-tab-number" aria-hidden="true">03</span><span>Перевозка</span>
+          </button>
+          <button type="button" id="tab-storage" role="tab" aria-selected="false" aria-controls="panel-storage" data-stage="storage" tabindex="-1">
+            <span class="route-tab-number" aria-hidden="true">04</span><span>Склад и доставка</span>
+          </button>
+        </div>
+        <div class="route-panel" id="panel-source" role="tabpanel" aria-labelledby="tab-source">
+          <div class="route-info">
+            <h3>Источники угля</h3>
+            <p>Ростовская область и Алтай. Происхождение уточняем для каждой партии.</p>
+          </div>
+          <div class="route-gallery">
+            <button type="button" class="gallery-photo gallery-feature" aria-label="Увеличить фото: Иллюстрация добычи">
+              <img src="scene-source.webp" alt="Общий вид участка открытой добычи" loading="lazy" decoding="async">
+              <span class="photo-label">Иллюстрация добычи</span>
+              <span class="photo-expand" aria-hidden="true">↗</span>
+            </button>
+            <button type="button" class="gallery-photo" aria-label="Увеличить фото: Работа техники">
+              <img src="source-detail.webp" alt="Экскаватор и карьерный самосвал во время погрузки" loading="lazy" decoding="async">
+              <span class="photo-label">Работа техники</span>
+              <span class="photo-expand" aria-hidden="true">↗</span>
+            </button>
+            <button type="button" class="gallery-photo" aria-label="Увеличить фото: Угольный пласт">
+              <img src="source-bench.webp" alt="Угольный пласт на открытом участке" loading="lazy" decoding="async">
+              <span class="photo-label">Угольный пласт</span>
+              <span class="photo-expand" aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </div>
+        <div class="route-panel" id="panel-packing" role="tabpanel" aria-labelledby="tab-packing" hidden>
+          <div class="route-info">
+            <h3>Фасовка и отгрузка</h3>
+            <p>Подбираем фракцию и объём. По согласованию фасуем и упаковываем уголь.</p>
+          </div>
+          <div class="route-gallery">
+            <button type="button" class="gallery-photo gallery-feature" aria-label="Увеличить фото: Фасовка партии">
+              <img src="scene-packing.webp" alt="Фасовка угля в плотные мешки" loading="lazy" decoding="async">
+              <span class="photo-label">Фасовка партии</span>
+              <span class="photo-expand" aria-hidden="true">↗</span>
+            </button>
+            <button type="button" class="gallery-photo" aria-label="Увеличить фото: Подготовка к отгрузке">
+              <img src="packing-bags.webp" alt="Мешки у зоны погрузки" loading="lazy" decoding="async">
+              <span class="photo-label">Подготовка к отгрузке</span>
+              <span class="photo-expand" aria-hidden="true">↗</span>
+            </button>
+            <button type="button" class="gallery-photo" aria-label="Увеличить фото: Подбор фракции">
+              <img src="packing-belt.webp" alt="Куски угля на сортировочной ленте" loading="lazy" decoding="async">
+              <span class="photo-label">Подбор фракции</span>
+              <span class="photo-expand" aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </div>
+        <div class="route-panel" id="panel-transport" role="tabpanel" aria-labelledby="tab-transport" hidden>
+          <div class="route-info">
+            <h3>Авто и вагоны</h3>
+            <p>Выбираем транспорт по объёму партии и пункту назначения.</p>
+          </div>
+          <div class="route-gallery">
+            <button type="button" class="gallery-photo gallery-feature" aria-label="Увеличить фото: Железнодорожная погрузка">
+              <img src="rail.webp" alt="Состав с углём на погрузочной станции" loading="lazy" decoding="async">
+              <span class="photo-label">Железнодорожная погрузка</span>
+              <span class="photo-expand" aria-hidden="true">↗</span>
+            </button>
+            <button type="button" class="gallery-photo" aria-label="Увеличить фото: Автоперевозка">
+              <img src="scene-truck.webp" alt="Грузовой самосвал с углём" loading="lazy" decoding="async">
+              <span class="photo-label">Автоперевозка</span>
+              <span class="photo-expand" aria-hidden="true">↗</span>
+            </button>
+            <button type="button" class="gallery-photo" aria-label="Увеличить фото: Вагоны с углём">
+              <img src="transport-wagons.webp" alt="Бортовой вид вагонов с углём" loading="lazy" decoding="async">
+              <span class="photo-label">Вагоны с углём</span>
+              <span class="photo-expand" aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </div>
+        <div class="route-panel" id="panel-storage" role="tabpanel" aria-labelledby="tab-storage" hidden>
+          <div class="route-info">
+            <h3>Склад в Крыму</h3>
+            <p>У МБМ есть собственный склад в Крыму. Поставки организуем в Крыму и на материке.</p>
+          </div>
+          <div class="route-gallery">
+            <button type="button" class="gallery-photo gallery-feature" aria-label="Увеличить фото: Хранение угля">
+              <img src="scene-storage.webp" alt="Крытый склад с угольным штабелем" loading="lazy" decoding="async">
+              <span class="photo-label">Хранение угля</span>
+              <span class="photo-expand" aria-hidden="true">↗</span>
+            </button>
+            <button type="button" class="gallery-photo" aria-label="Увеличить фото: Зона отгрузки">
+              <img src="storage-gate.webp" alt="Въезд грузового транспорта на склад" loading="lazy" decoding="async">
+              <span class="photo-label">Зона отгрузки</span>
+              <span class="photo-expand" aria-hidden="true">↗</span>
+            </button>
+            <button type="button" class="gallery-photo" aria-label="Увеличить фото: Складской запас">
+              <img src="storage-coal.webp" alt="Угольный штабель под крышей" loading="lazy" decoding="async">
+              <span class="photo-label">Складской запас</span>
+              <span class="photo-expand" aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </div>
+        <p class="route-note">Иллюстрации показывают этапы работы.</p>
+      </div>
+    </section>
+    <dialog id="route-photo-dialog" class="photo-dialog" aria-labelledby="route-photo-caption">
+      <div class="photo-dialog-inner">
+        <button type="button" data-close-photo aria-label="Закрыть фото" autofocus>×</button>
+        <figure><img alt=""><figcaption id="route-photo-caption"></figcaption></figure>
+      </div>
+    </dialog>
+
+    <section id="request" class="request" aria-labelledby="request-title">
+      <div class="shell request-inner">
+        <div class="section-intro">
+          <h2 id="request-title">Обсудить поставку</h2>
+          <p>Цена и условия доставки — по телефону. Работаем с прямыми закупками и тендерами.</p>
+        </div>
+        <div class="contact">
+          <div class="contact-actions">
+            <a class="contact-number" href="tel:+88888888888" aria-label="Позвонить: +8 888 888 88 88"><img class="phone-icon" src="phone.svg" width="17" height="17" alt="">+8 888 888 88 88</a>
+            <a class="contact-max" href="https://max.ru/" aria-label="Открыть сайт MAX"><img src="max-mark.svg" width="18" height="18" alt=""> <span>MAX</span></a>
+          </div>
+          <p>Для звонка подготовьте марку угля, объём и пункт доставки.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer"><a class="mark" href="#main" aria-label="МБМ, наверх">МБМ<span>.</span></a><p>Изображения иллюстративные</p></footer>
+</body>
+</html>

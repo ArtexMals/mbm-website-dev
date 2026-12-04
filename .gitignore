@@ -1,0 +1,25 @@
+# Local project instructions and research
+/AGENTS.md
+/LOG.md
+/input/
+/work/
+/notes/
+/output/
+/archive/
+
+# Credentials and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
+.idea/
+.vscode/
+
+# Dependencies and generated output
+node_modules/
+dist/
+build/
+coverage/
+*.log
