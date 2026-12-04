@@ -200,7 +200,6 @@ button { cursor: pointer; }
   position: absolute; z-index: 1; bottom: .7rem; left: .85rem; right: .6rem;
   font-size: clamp(.8rem, 1.45vw, 1rem); line-height: 1.2; font-weight: 640;
 }
-.route-note { margin-top: .75rem; color: #cbbdae; font-size: .79rem; }
 .photo-dialog {
   width: min(94vw, 1150px); max-height: 94dvh; padding: 0; border: 1px solid #f5dfc550;
   border-radius: var(--photo-radius); color: #fff8f1; background: #201c19;
@@ -226,19 +225,17 @@ body:has(.photo-dialog[open]) { overflow: hidden; }
   max-width: 27rem; margin-top: 1.3rem;
 }
 .contact-actions a {
-  display: grid; grid-template-columns: 18px minmax(0, 1fr);
-  align-items: center; gap: .55rem; min-height: 64px;
-  padding: .6rem clamp(.5rem, 1.3vw, 1.15rem); border: 1px solid transparent;
+  display: grid; place-content: center; justify-items: center; gap: .38rem;
+  min-height: 70px; padding: .5rem .3rem; text-align: center;
+  border: 1px solid transparent;
   background: #26211e; color: #fff3e4;
-  border-radius: calc(var(--control-radius) + 2px); line-height: 1.2;
+  border-radius: calc(var(--control-radius) + 2px);
+  font-size: .94rem; font-weight: 700; line-height: 1.2;
   transition: background-color .18s ease;
 }
 .contact-actions a:hover { background: #44352d; }
 .contact-actions img { display: block; width: 18px; height: 18px; }
-.contact-actions strong, .contact-actions small { display: block; }
-.contact-actions strong { white-space: nowrap; }
-.contact-actions small { margin-top: .25rem; color: #e7c9b3; font-size: .81rem; }
-.contact-number small { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.contact-actions .contact-number { font-variant-numeric: tabular-nums; }
 .request-checklist {
   padding: clamp(1rem, 2.4vw, 1.6rem); border: 1px solid #d5d0c4;
   border-radius: var(--photo-radius); background: #f7f5ef;
@@ -288,9 +285,6 @@ body:has(.photo-dialog[open]) { overflow: hidden; }
   .hero-art { right: -3%; width: 54%; }
   .request-inner { gap: 1.5rem; }
 }
-@media (min-width: 681px) and (max-width: 740px) {
-  .contact-actions a { gap: .4rem; padding-inline: .5rem; font-size: .94rem; }
-}
 @media (max-width: 680px) {
   .masthead-inner { min-height: 64px; gap: .55rem; }
   .header-contacts { gap: 2px; padding: 2px; }
@@ -326,8 +320,7 @@ body:has(.photo-dialog[open]) { overflow: hidden; }
 @media (max-width: 360px) {
   .masthead .mark { font-size: 1.57rem; }
   .header-phone, .header-max { gap: .24rem; padding-inline: .35rem; font-size: .75rem; }
-  .contact-actions a { gap: .4rem; padding-inline: .45rem; font-size: .85rem; }
-  .contact-actions small { font-size: .74rem; }
+  .contact-actions a { font-size: .86rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
