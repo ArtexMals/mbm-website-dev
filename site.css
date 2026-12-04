@@ -67,7 +67,8 @@ button { cursor: pointer; }
   color: #f8f2e9; overflow: hidden;
 }
 .hero-stage {
-  min-height: clamp(465px, calc(69svh - 72px), 645px);
+  --hero-stage-height: clamp(465px, calc(69svh - 72px), 645px);
+  min-height: var(--hero-stage-height);
   position: relative; display: flex; flex-direction: column; justify-content: center;
   isolation: isolate;
 }
@@ -89,10 +90,76 @@ button { cursor: pointer; }
   position: absolute; z-index: -1; right: -2%; top: 0; bottom: 0;
   width: 61%; display: grid; place-items: center; pointer-events: none;
 }
-.hero-coal {
-  display: block; width: min(100%, 770px); max-height: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain;
-  transform: translate3d(var(--rock-x, 0), var(--rock-y, 0), 0) rotate(var(--rock-roll, 0deg));
-  transition: transform .75s cubic-bezier(.15,.72,.28,1);
+.ember-hero .hero-copy { pointer-events: none; }
+.ember-hero .hero-copy a { pointer-events: auto; }
+.ember-particles {
+  position: absolute; z-index: 2; inset: -14%; width: 128%; height: 128%; pointer-events: none;
+}
+.ember-rock {
+  position: relative; display: grid; pointer-events: auto;
+  width: min(100%, 770px, calc(var(--hero-stage-height) * 4 / 3));
+  aspect-ratio: 4 / 3; isolation: isolate;
+  padding: 0; border: 0; background: none;
+}
+.ember-rock[aria-disabled="true"] { cursor: default; }
+.ember-rock:focus-visible { outline: 2px solid #e8ad84; outline-offset: -2px; border-radius: 12px; }
+.ember-hero {
+  --stage-duration: 950ms;
+  --ridge-glow: 0;
+  --glow-y: 41%;
+  --glow-height: 31%;
+  --spread: .82;
+  position: relative; isolation: isolate;
+}
+.ember-hero:has([data-stage="1"]) { --ridge-glow: .32; }
+.ember-hero:has([data-stage="2"]) { --ridge-glow: .74; --spread: .92; }
+.ember-hero:has([data-stage="3"]) { --ridge-glow: 1; --spread: 1; }
+.ember-hero::before {
+  content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 29% var(--glow-height) at 82% var(--glow-y),
+    #963b2a57 0%, #722f2840 23%, #572a2524 46%, #42251f10 68%, #42251f00 100%);
+  opacity: var(--ridge-glow);
+  transform: scale(var(--spread)); transform-origin: 82% var(--glow-y);
+  transition: opacity max(1.4s, var(--stage-duration)) ease-in-out, transform max(1.6s, var(--stage-duration)) ease-in-out;
+}
+.ember-frames {
+  position: absolute; inset: 0; isolation: isolate; pointer-events: none;
+}
+.ember-frame {
+  position: absolute; inset: 0; isolation: isolate;
+  opacity: 0; mix-blend-mode: plus-lighter; transition: opacity var(--stage-duration) ease-in-out;
+}
+.ember-rock[data-stage="0"] .ember-frame-cold,
+.ember-rock[data-stage="1"] .ember-frame-warm,
+.ember-rock[data-stage="2"] .ember-frame-break,
+.ember-rock[data-stage="3"] .ember-frame-ember { opacity: 1; }
+.ember-frame img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill;
+}
+.ember-tip {
+  opacity: .60;
+  mask-image: radial-gradient(ellipse 21% 20% at 84% 11%, #000 29%, transparent 98%);
+}
+.ember-frame-break img,
+.ember-frame-ember img { mix-blend-mode: plus-lighter; }
+.ember-anchor {
+  mask-image: linear-gradient(53deg, #000 54%, transparent 70%);
+}
+.ember-cut {
+  mask-image: linear-gradient(53deg, transparent 54%, #000 70%);
+}
+.ember-frame-ember .ember-anchor {
+  mask-image: linear-gradient(53deg, #000 55%, transparent 63%);
+}
+.ember-cut-final {
+  mask-image: linear-gradient(53deg, transparent 55%, #000 63%);
+}
+.ember-rock[data-stage="3"] .ember-cut-final {
+  animation: heat-pulse 8.6s var(--stage-duration) ease-in-out infinite alternate;
+}
+@keyframes heat-pulse {
+  0%, 62% { filter: brightness(1); }
+  30%, 100% { filter: brightness(1.065); }
 }
 .orbit {
   position: absolute; width: 77%; height: 28%; bottom: 16%; right: 2%;
@@ -335,7 +402,7 @@ body:has(.photo-dialog[open]) { overflow: hidden; }
 .document-page p { margin-top: .65rem; }
 
 @media (max-width: 840px) {
-  .hero-stage { min-height: clamp(430px, calc(69svh - 72px), 525px); }
+  .hero-stage { --hero-stage-height: clamp(430px, calc(69svh - 72px), 525px); }
   .hero-art { right: -3%; width: 54%; }
   .request-inner { gap: 1.5rem; }
 }
@@ -353,7 +420,13 @@ body:has(.photo-dialog[open]) { overflow: hidden; }
   .hero p { margin-top: 1.05rem; }
   .button-copper { margin-top: 1.25rem; }
   .hero-art { position: relative; order: 1; width: 100%; inset: auto; margin-block: -.35rem -.2rem; }
-  .hero-coal { width: min(100%, 405px); max-height: 230px; }
+  .ember-rock { width: min(100%, calc(230px * 4 / 3)); }
+  .ember-hero { --glow-y: 79%; --glow-height: 19%; }
+  .ember-hero::before {
+    transform-origin: 74% var(--glow-y);
+    background: radial-gradient(ellipse 35% var(--glow-height) at 74% var(--glow-y),
+      #963b2a57 0%, #722f2840 23%, #572a2524 46%, #42251f10 68%, #42251f00 100%);
+  }
   .orbit { width: 76%; height: 32%; bottom: 15%; right: 7%; }
   .grade-picker { grid-template-columns: minmax(0, max-content) minmax(0, 1fr); column-gap: .9rem; }
   .grade-picker > label { justify-self: start; font-size: .92rem; }
@@ -387,8 +460,9 @@ body:has(.photo-dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .specimen img { transform: none; transition: none; }
   :root { scroll-behavior: auto; }
-  .hero-coal, .button, .grade-picker > label, .gallery-photo img,
+  .button, .grade-picker > label, .gallery-photo img,
   .route-tabs button, .header-phone, .header-max, .contact-actions a { transition: none; transform: none; }
   .grade-picker:focus-within .product > *, .route-panel:not([hidden]) { animation: none; }
   .route-content::before { transform: none; }
+  .ember-frame, .ember-rock[data-stage="3"] .ember-cut-final, .ember-hero::before { animation: none; transition: none; }
 }

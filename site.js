@@ -1,5 +1,4 @@
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
-const hero = document.querySelector(".hero-stage");
 const route = document.querySelector("#route");
 const tabs = [...route.querySelectorAll('[role="tab"]')];
 const twoRowTabs = matchMedia("(max-width: 560px)");
@@ -72,9 +71,9 @@ addEventListener("resize", queueShift);
 motion.addEventListener("change", queueShift);
 queueShift();
 
-for (const stage of [hero, ...document.querySelectorAll(".specimen")]) {
+for (const stage of document.querySelectorAll(".specimen")) {
   stage.addEventListener("pointermove", (event) => {
-    if (motion.matches || (stage === hero && event.pointerType !== "mouse")) return;
+    if (motion.matches) return;
     const box = stage.getBoundingClientRect();
     const x = Math.max(-.5, Math.min(.5, (event.clientX - box.left) / box.width - .5));
     const y = Math.max(-.5, Math.min(.5, (event.clientY - box.top) / box.height - .5));

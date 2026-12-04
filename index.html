@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>МБМ — уголь и поставки</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="site.css">
-  <script defer src="site.js"></script>
+  <link rel="stylesheet" href="site.css?v=ember-1">
+  <script defer src="site.js?v=ember-1"></script>
+  <script defer src="hero-ember.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">К содержанию</a>
@@ -21,16 +22,34 @@
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="headline">
+    <section class="hero ember-hero" aria-labelledby="headline">
       <div class="shell hero-stage">
-        <div class="hero-art" aria-hidden="true">
-          <div class="orbit"></div>
-          <img class="hero-coal" src="coal.webp" width="1260" height="945" alt="" fetchpriority="high">
-        </div>
         <div class="hero-copy">
           <h1 id="headline">Уголь оптом<br>от 3 тонн</h1>
           <p>Антрацит и длиннопламенный уголь.<br>Со склада или с доставкой по всему Крыму.</p>
           <a class="button button-copper" href="#request">Обсудить поставку</a>
+        </div>
+        <div class="hero-art">
+          <div class="orbit" aria-hidden="true"></div>
+          <button type="button" class="ember-rock" data-stage="0" aria-label="Разогреть уголь">
+            <span class="ember-frames" aria-hidden="true">
+              <span class="ember-frame ember-frame-cold"><img src="coal.webp" fetchpriority="high" width="1260" height="945" alt=""></span>
+              <span class="ember-frame ember-frame-warm">
+                <img src="coal.webp" width="1260" height="945" alt="">
+                <img class="ember-tip" src="assets/ember/heated-ridge.webp" fetchpriority="low" decoding="async" width="1448" height="1086" alt="">
+              </span>
+              <span class="ember-frame ember-frame-break">
+                <img class="ember-anchor" src="coal.webp" width="1260" height="945" alt="">
+                <img class="ember-cut" src="assets/ember/anthracite-heat-stage2.webp" fetchpriority="low" decoding="async" width="1448" height="1086" alt="">
+              </span>
+              <span class="ember-frame ember-frame-ember">
+                <img class="ember-anchor" src="coal.webp" width="1260" height="945" alt="">
+                <img class="ember-cut ember-cut-final" src="assets/ember/anthracite-heat-stage3.webp" fetchpriority="low" decoding="async" width="1448" height="1086" alt="">
+              </span>
+            </span>
+            <canvas class="ember-particles" aria-hidden="true"></canvas>
+          </button>
+          <span class="sr-only ember-status" role="status"></span>
         </div>
       </div>
     </section>
