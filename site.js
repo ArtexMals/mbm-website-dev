@@ -72,15 +72,20 @@ addEventListener("resize", queueShift);
 motion.addEventListener("change", queueShift);
 queueShift();
 
-hero.addEventListener("pointermove", (event) => {
-  if (motion.matches || event.pointerType !== "mouse") return;
-  const box = hero.getBoundingClientRect();
-  const x = (event.clientX - box.left) / box.width - .5;
-  const y = (event.clientY - box.top) / box.height - .5;
-  hero.style.setProperty("--rock-x", `${x * 14}px`);
-  hero.style.setProperty("--rock-y", `${y * 10}px`);
-  hero.style.setProperty("--rock-roll", `${x * 2}deg`);
-});
-hero.addEventListener("pointerleave", () => {
-  for (const prop of ["--rock-x", "--rock-y", "--rock-roll"]) hero.style.removeProperty(prop);
-});
+for (const stage of [hero, ...document.querySelectorAll(".specimen")]) {
+  stage.addEventListener("pointermove", (event) => {
+    if (motion.matches || (stage === hero && event.pointerType !== "mouse")) return;
+    const box = stage.getBoundingClientRect();
+    const x = Math.max(-.5, Math.min(.5, (event.clientX - box.left) / box.width - .5));
+    const y = Math.max(-.5, Math.min(.5, (event.clientY - box.top) / box.height - .5));
+    stage.style.setProperty("--rock-x", `${x * 14}px`);
+    stage.style.setProperty("--rock-y", `${y * 10}px`);
+    stage.style.setProperty("--rock-roll", `${x * 2}deg`);
+  });
+  const reset = () => {
+    for (const prop of ["--rock-x", "--rock-y", "--rock-roll"]) stage.style.removeProperty(prop);
+  };
+  stage.addEventListener("pointerleave", reset);
+  stage.addEventListener("pointercancel", reset);
+  stage.addEventListener("pointerup", reset);
+}
