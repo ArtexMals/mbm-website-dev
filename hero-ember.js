@@ -16,6 +16,18 @@
   let frame = 0;
   let particles = [];
 
+  function positionGlow() {
+    const section = hero.getBoundingClientRect();
+    const stone = rock.getBoundingClientRect();
+    hero.style.setProperty("--glow-x", `${stone.left - section.left + stone.width * .82}px`);
+    hero.style.setProperty("--glow-y", `${stone.top - section.top + stone.height * .30}px`);
+  }
+
+  const glowObserver = new ResizeObserver(positionGlow);
+  glowObserver.observe(hero);
+  glowObserver.observe(rock);
+  positionGlow();
+
   function clearParticles() {
     cancelAnimationFrame(frame);
     frame = 0;

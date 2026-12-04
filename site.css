@@ -106,23 +106,24 @@ button { cursor: pointer; }
 .ember-hero {
   --stage-duration: 950ms;
   --ridge-glow: 0;
+  --glow-x: 77%;
   --glow-y: 41%;
   --glow-height: 36%;
-  --spread: .82;
+  --spread: .60;
   position: relative; isolation: isolate;
 }
 .ember-hero:has([data-stage="1"]) { --ridge-glow: .32; }
-.ember-hero:has([data-stage="2"]) { --ridge-glow: .74; --spread: .92; }
+.ember-hero:has([data-stage="2"]) { --ridge-glow: .74; --spread: .82; }
 .ember-hero:has([data-stage="3"]) { --ridge-glow: 1; --spread: 1; }
 .ember-hero::before {
   content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
-  background: radial-gradient(ellipse 34% var(--glow-height) at 77% var(--glow-y),
+  background: radial-gradient(ellipse 34% var(--glow-height) at var(--glow-x) var(--glow-y),
     #c65c3270 0%, #a34a3052 22%, #74382930 45%, #48261e10 69%, #48261e00 100%);
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 87%, transparent),
     linear-gradient(transparent, #000 12%, #000 86%, transparent);
   mask-composite: intersect;
   opacity: var(--ridge-glow);
-  transform: scale(var(--spread)); transform-origin: 77% var(--glow-y);
+  transform: scale(var(--spread)); transform-origin: var(--glow-x) var(--glow-y);
   transition: opacity max(1.4s, var(--stage-duration)) ease-in-out, transform max(1.6s, var(--stage-duration)) ease-in-out;
 }
 .ember-frames {
@@ -424,10 +425,9 @@ body:has(.photo-dialog[open]) { overflow: hidden; }
   .button-copper { margin-top: 1.25rem; }
   .hero-art { position: relative; order: 1; width: 100%; inset: auto; margin-block: -.35rem -.2rem; }
   .ember-rock { width: min(100%, calc(230px * 4 / 3)); }
-  .ember-hero { --glow-y: 79%; --glow-height: 20%; }
+  .ember-hero { --glow-x: 74%; --glow-y: 79%; --glow-height: 20%; }
   .ember-hero::before {
-    transform-origin: 74% var(--glow-y);
-    background: radial-gradient(ellipse 35% var(--glow-height) at 74% var(--glow-y),
+    background: radial-gradient(ellipse 35% var(--glow-height) at var(--glow-x) var(--glow-y),
       #c65c3270 0%, #a34a3052 22%, #74382930 45%, #48261e10 69%, #48261e00 100%);
   }
   .orbit { width: 76%; height: 32%; bottom: 15%; right: 7%; }
