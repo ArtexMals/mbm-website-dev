@@ -1,0 +1,151 @@
+#delivery-map {
+  --panel: #fcf8f2;
+  --accent: #9c4a26;
+  padding-block: var(--section-space, 3rem);
+}
+#delivery-map [hidden] { display: none !important; }
+#delivery-map .map { margin: 0; }
+#delivery-map .city-toggle { display: none; }
+    #delivery-map .atlas {
+      margin-top: clamp(17px, 2vw, 25px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(320px, 32vw, 365px);
+      border: 1px solid var(--divider);
+      border-radius: 12px;
+      background: var(--panel);
+      overflow: clip;
+    }
+    #delivery-map .map { min-width: 0; display: flex; flex-direction: column; background: #d7e3e3; }
+    #delivery-map .map-head {
+      min-height: 60px; padding: 8px clamp(12px,2vw,22px); display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 4px 12px; background: #faf6ef;
+      border-bottom: 1px solid var(--divider);
+    }
+    #delivery-map .map-title { font-weight: 740; text-wrap: pretty; }
+    #delivery-map .map-title:focus { outline: none; }
+    #delivery-map .map-title:focus-visible { outline: 2px solid var(--accent); }
+    #delivery-map .map-title span { color: var(--accent); }
+    #delivery-map .map-action {
+      display: inline-flex; align-items: center; gap: 7px; min-height: 44px;
+      padding: 0 10px; border: 1px solid #c9b8a7; border-radius: 7px;
+      background: transparent; font-size: .83rem; font-weight: 690;
+      transition: background .16s, border-color .16s;
+    }
+    #delivery-map .map-action:hover { background: #efdece; border-color: var(--accent); }
+    #delivery-map .map-route-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+    #delivery-map #distance { color: var(--accent); font-weight: 760; font-size: 1.2rem; white-space: nowrap; }
+    #delivery-map .map-viewport {
+      position: relative; flex: 1; display: grid; align-items: center;
+      min-height: 340px; aspect-ratio: 920 / 600;
+    }
+    #delivery-map .stage { position: relative; aspect-ratio: 920 / 600; touch-action: manipulation; }
+    #delivery-map .terrain, #delivery-map #points, #delivery-map .route-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #delivery-map .terrain, #delivery-map .route-canvas { pointer-events: none; }
+    #delivery-map .water {
+      position: absolute; transform: translate(-50%, -50%); pointer-events: none;
+      color: #35575e; font-size: clamp(.52rem, 1.05vw, .81rem);
+      letter-spacing: .115em; text-transform: uppercase; white-space: nowrap;
+    }
+    #delivery-map .black-sea { left: 18%; top: 93%; }
+    #delivery-map .azov-sea { left: 81%; top: 23%; }
+    #delivery-map .point {
+      position: absolute; transform: translate(-50%, -50%);
+      width: 44px; height: 44px; padding: 0; display: grid; place-items: center;
+      border: 0; border-radius: 50%; background: transparent;
+    }
+    #delivery-map .point:focus-visible { z-index: 4; outline-offset: -2px; }
+    #delivery-map .pin {
+      width: 15px; height: 15px; border: 2px solid #fff9f0; border-radius: 50%;
+      background: #82441f; box-shadow: 0 0 0 1px #82441f, 0 1px 5px #4e322c44;
+    }
+    #delivery-map .point:hover .pin, #delivery-map .point:focus-visible .pin { background: #452a1e; box-shadow: 0 0 0 1px #452a1e, 0 0 0 5px #aa5a3740; }
+    #delivery-map .point[aria-pressed="true"] { z-index: 2; }
+    #delivery-map .point[aria-pressed="true"] .pin {
+      background: var(--accent);
+      box-shadow: 0 0 0 1px #82441f, 0 0 0 5px #aa5a3733;
+    }
+    #delivery-map .warehouse { z-index: 3; }
+    #delivery-map .warehouse .pin {
+      width: 22px; height: 22px; border: 2px solid #fff9f0; border-radius: 5px;
+      background: #2d2b28; box-shadow: 0 0 0 1px #2d2b28;
+      display: grid; place-items: center;
+    }
+    #delivery-map .warehouse .pin::after {
+      content: ""; display: block; width: 12px; height: 11px; background: #edac83;
+      clip-path: polygon(0 35%, 50% 0, 100% 35%, 100% 100%, 70% 100%, 70% 54%, 30% 54%, 30% 100%, 0 100%);
+    }
+    #delivery-map .city-label {
+      position: absolute; top: var(--label-y); left: var(--label-x); text-align: left;
+      white-space: nowrap; font-size: clamp(11px, 1.05vw, 14px); font-weight: 690;
+      pointer-events: none; text-shadow: 1px 1px #f7eee2, -1px 1px #f7eee2, 0 -1px #f7eee2;
+    }
+    #delivery-map .label-left .city-label { left: auto; right: var(--label-x); text-align: right; }
+    #delivery-map .warehouse .city-label {
+      display: grid; gap: 1px; min-height: 44px; align-content: center;
+      top: 50%; left: 36px; transform: translateY(-50%);
+      padding: 4px 8px; border-radius: 5px; background: #2d2b28; color: #fff6ec;
+      text-shadow: none; line-height: 1.15; pointer-events: auto;
+    }
+    #delivery-map .warehouse .city-label small { color: #f4b790; font-size: .73rem; font-weight: 700; }
+    #delivery-map .map-caption {
+      min-height: 32px; border-top: 1px solid #697c792c; color: #415b60; font-size: .74rem;
+      padding: 7px 12px; display: flex; flex-wrap: wrap; gap: 4px 13px; justify-content: space-between;
+    }
+    #delivery-map .map-caption a { text-underline-offset: 3px; }
+    #delivery-map .directory {
+      background: var(--panel);
+      min-width: 0; display: flex; flex-direction: column; align-items: stretch;
+      padding: clamp(16px,2.1vw,25px); border-left: 1px solid var(--divider);
+    }
+    #delivery-map h2 { font-size: clamp(1.35rem, 2.3vw, 1.95rem); letter-spacing: -.04em; line-height: 1.1; }
+    #delivery-map .city-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px 9px; margin-block: 13px 15px; }
+    #delivery-map .city {
+      display: flex; align-items: center; min-height: 44px; padding: 5px 4px;
+      background: transparent; border: 1px solid transparent; border-bottom-color: var(--divider); border-radius: 4px;
+      font-size: .82rem; font-weight: 650; text-align: left; line-height: 1.15;
+    }
+    #delivery-map .city:hover { border-color: #b7876a; background: #f3e5d7; }
+    #delivery-map .city[aria-pressed="true"] { border-color: var(--accent); background: #eed9c9; color: #472514; }
+    #delivery-map .atlas[data-route] .point[aria-pressed="false"]:not(:hover,:focus-visible) .pin { opacity: .63; }
+    #delivery-map .atlas[data-route] .point[aria-pressed="false"]:not(:hover,:focus-visible) .city-label { opacity: .42; }
+    #delivery-map .atlas[data-route] .city[aria-pressed="false"]:not(:hover,:focus-visible) { opacity: .74; }
+    #delivery-map .delivery { display: grid; gap: 9px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--divider); }
+    #delivery-map .rate { display: flex; flex-wrap: wrap; gap: 2px 9px; justify-content: space-between; font-size: .86rem; }
+    #delivery-map .rate span { color: var(--muted); }
+    #delivery-map #map-note { font-size: .83rem; color: var(--muted); }
+    @media (max-width: 920px) {
+      #delivery-map .atlas { grid-template-columns: 1fr; }
+      #delivery-map .directory { border-left: 0; border-top: 1px solid var(--divider); }
+      #delivery-map .city-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    }
+    @media (max-width: 590px) {
+      #delivery-map .map-viewport { min-height: 0; }
+      #delivery-map .map-head { min-height: 52px; }
+      #delivery-map .map-title { font-size: .89rem; }
+      #delivery-map .map-action { font-size: .76rem; min-height: 44px; }
+      #delivery-map .city-label { display: none; }
+      #delivery-map .point[aria-pressed="true"] .city-label, #delivery-map .point:focus-visible .city-label { display: block; }
+      #delivery-map .warehouse .city-label { display: grid; }
+      #delivery-map .city-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width: 350px) { #delivery-map .city { font-size: .76rem; } }
+    @media (prefers-reduced-motion: reduce) { #delivery-map *, #delivery-map *::before, #delivery-map *::after { transition: none !important; } }
+
+@media (max-width: 920px) {
+  #delivery-map .directory h2 { display: none; }
+  #delivery-map .city-toggle {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    min-height: 44px;
+    padding: .3rem .75rem;
+    border: 1px solid var(--divider);
+    border-radius: var(--control-radius, 7px);
+    background: var(--panel);
+    color: var(--ink);
+    font-weight: 700;
+    text-align: left;
+  }
+  #delivery-map .city-toggle[aria-expanded="false"] + .city-grid { display: none; }
+  #delivery-map .delivery { margin-top: .75rem; }
+}

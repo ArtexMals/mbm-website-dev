@@ -6,6 +6,8 @@
   <title>МБМ — уголь и поставки</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="site.css?v=contacts-center">
+  <link rel="stylesheet" href="delivery-map.css">
+  <script defer src="delivery-map.js"></script>
   <script defer src="site.js?v=ember-1"></script>
   <script defer src="hero-ember.js?v=ember-touch"></script>
 </head>
@@ -214,6 +216,48 @@
         <figure><img alt=""><figcaption id="route-photo-caption"></figcaption></figure>
       </div>
     </dialog>
+
+    <section id="delivery-map" aria-labelledby="delivery-title">
+      <div class="shell">
+        <div class="section-intro">
+          <h2 id="delivery-title">Доставка по Крыму</h2>
+          <p>Автомобильные маршруты из Нижнегорского</p>
+        </div>
+        <section class="atlas" aria-label="Маршруты доставки по Крыму">
+          <figure class="map" aria-label="Интерактивная карта">
+            <div class="map-head">
+              <p class="map-title" id="map-title" aria-live="polite" tabindex="-1">Склад <span>·</span> Нижнегорский</p>
+              <div class="map-route-meta" id="route-meta" hidden>
+                <span id="distance" aria-live="polite"></span>
+                <button type="button" class="map-action" id="overview"><span aria-hidden="true">←</span> Все города</button>
+              </div>
+            </div>
+            <div class="map-viewport" id="viewport">
+              <div class="stage" id="stage">
+                <img class="terrain" src="assets/delivery-terrain.webp" loading="lazy" width="1840" height="1200" alt="">
+                <canvas id="route-canvas" class="route-canvas" aria-hidden="true"></canvas>
+                <span class="water black-sea">Чёрное море</span>
+                <span class="water azov-sea">Азовское море</span>
+                <div id="points"></div>
+              </div>
+            </div>
+            <figcaption class="map-caption">
+              <span>Берег и рельеф · Natural Earth / <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen</a></span>
+              <span>Схемы маршрутов · <a href="https://yandex.ru/maps/">Яндекс Карты</a></span>
+            </figcaption>
+          </figure>
+          <section class="directory" aria-labelledby="destinations-title">
+            <h2 id="destinations-title">Города доставки</h2>
+            <button class="city-toggle" type="button" aria-expanded="false" aria-controls="city-grid"><span aria-hidden="true">☰</span> Города доставки</button>
+            <div class="city-grid" id="city-grid"></div>
+            <div class="delivery">
+              <p class="rate"><span>Стоимость доставки</span><strong>По телефону</strong></p>
+              <p id="map-note">Выберите город, чтобы увидеть маршрут.</p>
+            </div>
+          </section>
+        </section>
+      </div>
+    </section>
 
     <section id="request" class="request" aria-labelledby="request-title">
       <div class="shell request-inner">
