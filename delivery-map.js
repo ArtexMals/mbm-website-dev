@@ -49,6 +49,30 @@ const canvas = byId('route-canvas');
 const context = canvas.getContext('2d');
 const title = byId('map-title');
 const overview = byId('overview');
+const cityToggle = byId('city-toggle');
+const cityPicker = cityToggle.closest('.city-picker');
+const cityLabel = cityToggle.querySelector('span');
+
+function closeCityPicker(restoreFocus = false) {
+  if (cityToggle.getAttribute('aria-expanded') !== 'true') return;
+  cityToggle.setAttribute('aria-expanded','false');
+  if (restoreFocus) cityToggle.focus({preventScroll:true});
+}
+
+cityToggle.addEventListener('click', () => {
+  const opening = cityToggle.getAttribute('aria-expanded') === 'false';
+  cityToggle.setAttribute('aria-expanded',String(opening));
+  if (opening) {
+    const active = cityPicker.querySelector('.city[aria-pressed="true"]');
+    if (active) byId('city-grid').scrollTop = active.offsetTop;
+  }
+});
+document.addEventListener('click', event => {
+  if (!cityPicker.contains(event.target)) closeCityPicker();
+});
+cityPicker.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeCityPicker(true);
+});
 let current = 0;
 
 function mapPoint([lon,lat]) {
@@ -99,7 +123,10 @@ const buttons = cities
     button.className = 'city';
     button.textContent = name;
     button.setAttribute('aria-pressed','false');
-    button.addEventListener('click', event => show(index, event.detail > 0 && matchMedia('(max-width: 920px)').matches));
+    button.addEventListener('click', () => {
+      show(index, false);
+      closeCityPicker(true);
+    });
     byId('city-grid').append(button);
     return {element:button,index};
   });
@@ -207,6 +234,7 @@ function show(index, moveFocus) {
     current = index;
     const destination = destinations[index];
     const isOverview = index === 0;
+    cityLabel.textContent = isOverview ? 'Выберите город' : destination.name;
     byId('route-meta').hidden = isOverview;
     atlas.toggleAttribute('data-route',!isOverview);
     title.textContent = isOverview ? 'Склад · Нижнегорский' : 'Нижнегорский → ' + destination.name;
@@ -225,38 +253,32 @@ new ResizeObserver(drawRoute).observe(stage);
 (() => {
   const form = document.querySelector('.estimate-form');
   const weights = document.getElementById('estimate-weight');
-  const result = document.getElementById('estimate-result');
   const error = document.getElementById('estimate-error');
-  const placeholder = document.getElementById('estimate-placeholder');
+  const roundTrip = byId('estimate-round-trip');
+  const price = byId('estimate-price');
+  const perTon = byId('estimate-per-ton');
   const currency = new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:0});
   const ratePerKm = 130;
 
   function clear() {
-    result.hidden = true;
-    placeholder.hidden = false;
+    roundTrip.textContent = current ? destinations[current].distance * 2 + ' км' : '—';
+    price.textContent = '—';
+    perTon.textContent = '—';
     error.hidden = true;
   }
   form.addEventListener('input',clear);
   form.addEventListener('submit', event => {
     event.preventDefault();
-    const selection = document.querySelector('.city[aria-pressed="true"]');
-    const city = deliveryData.cities.find(({name}) => name === selection?.textContent);
-    if (!city) {
+    if (!current) {
       error.hidden = false;
       return;
     }
     const weight = weights.valueAsNumber;
     if (!Number.isFinite(weight) || weight < 3) return;
     error.hidden = true;
-    document.getElementById('estimate-destination').textContent = city.name;
-    document.getElementById('estimate-km').textContent = city.distance + ' км';
-    const roundTripKm = city.distance * 2;
-    const deliveryPrice = roundTripKm * ratePerKm;
-    document.getElementById('estimate-round-trip').textContent = roundTripKm + ' км';
-    document.getElementById('estimate-price').textContent = currency.format(deliveryPrice);
-    document.getElementById('estimate-per-ton').textContent = currency.format(deliveryPrice / weight);
-    placeholder.hidden = true;
-    result.hidden = false;
+    const deliveryPrice = destinations[current].distance * 2 * ratePerKm;
+    price.textContent = currency.format(deliveryPrice);
+    perTon.textContent = currency.format(deliveryPrice / weight);
   });
   const mapTitle = document.getElementById('map-title');
   new MutationObserver(clear).observe(mapTitle,{childList:true});
