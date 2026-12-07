@@ -202,9 +202,3 @@
   #delivery-map .city:nth-child(8) { grid-column: span 2; }
   #delivery-map .estimate { grid-template-columns: minmax(0, 1fr); gap: 6px; }
 }
-
-@media (min-width: 1180px) {
-  #delivery-map .city-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
-  #delivery-map .city { padding-inline: 5px; }
-  #delivery-map .city::before { display: none; }
-}
