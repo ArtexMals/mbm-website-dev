@@ -18,6 +18,22 @@ const deliveryData = {
     {"name":"Бахчисарай","point":[33.86,44.752],"distance":137,"line":[[34.738,45.447],[34.73635,45.40639],[34.70339,45.36768],[34.64846,45.30957],[34.64297,45.23975],[34.61001,45.17763],[34.59902,45.11932],[34.59902,45.07263],[34.5331,45.06484],[34.32436,45.06484],[34.20901,45.01032],[34.10464,45.0298],[34.03323,45.04538],[34.00027,45.01811],[33.98379,44.97524],[34.01125,44.90891],[34.02224,44.86205],[33.98379,44.83861],[33.91238,44.80733],[33.86843,44.77213],[33.86,44.752]]}
   ]
 };
+
+deliveryData.cities.push({
+  name: "Севастополь",
+  point: [33.52533,44.61665],
+  distance: 185,
+  line: [
+    [34.738,45.447],[34.71056,45.42388],[34.66667,45.38148],[34.6502,45.28885],
+    [34.61728,45.22701],[34.60631,45.13413],[34.59533,45.09538],[34.45267,45.076],
+    [34.32646,45.06436],[34.26061,45.04109],[34.17831,45.01393],[34.06856,45.04109],
+    [34.01369,45.04497],[33.98625,44.9984],[34.00272,44.93236],[34.02466,44.87402],
+    [33.97528,44.84289],[33.89846,44.81174],[33.84359,44.76887],[33.77774,44.71818],
+    [33.70641,44.66353],[33.61861,44.59711],[33.59666,44.58538],[33.56923,44.58929],
+    [33.54179,44.60101],[33.52533,44.61665]
+  ]
+});
+
 const {start, bounds, cities} = deliveryData;
 const [west, south, east, north] = bounds;
 const byId = id => document.getElementById(id);
@@ -25,13 +41,10 @@ const destinations = [{name:'Нижнегорский', point:start}, ...cities]
 const labelOffsets = {
   'Красноперекопск':[35,25], 'Саки':[33,29], 'Симферополь':[-33,12],
   'Бахчисарай':[-32,24], 'Белогорск':[34,25], 'Ялта':[-33,24], 'Алушта':[-33,5],
-  'Судак':[32,25], 'Керчь':[-35,3]
+  'Судак':[32,25], 'Керчь':[-35,3], 'Севастополь':[-32,4]
 };
 const stage = byId('stage');
 const atlas = stage.closest('.atlas');
-const toggle = atlas.querySelector('.city-toggle');
-const compact = matchMedia('(max-width: 920px)');
-toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded') !== 'true')));
 const canvas = byId('route-canvas');
 const context = canvas.getContext('2d');
 const title = byId('map-title');
@@ -86,10 +99,7 @@ const buttons = cities
     button.className = 'city';
     button.textContent = name;
     button.setAttribute('aria-pressed','false');
-    button.addEventListener('click', () => {
-      if (compact.matches) toggle.setAttribute('aria-expanded','false');
-      show(index,compact.matches);
-    });
+    button.addEventListener('click', event => show(index, event.detail > 0 && matchMedia('(max-width: 920px)').matches));
     byId('city-grid').append(button);
     return {element:button,index};
   });
@@ -201,14 +211,54 @@ function show(index, moveFocus) {
     atlas.toggleAttribute('data-route',!isOverview);
     title.textContent = isOverview ? 'Склад · Нижнегорский' : 'Нижнегорский → ' + destination.name;
     byId('distance').textContent = isOverview ? '' : destination.distance + ' км';
-    byId('map-note').textContent = isOverview ? 'Выберите город, чтобы увидеть маршрут.' : 'Километраж по Яндекс Картам от центра Нижнегорского.';
+    const note = byId('map-note');
+    note.textContent = isOverview ? (note.dataset.overviewNote || 'Выберите город, чтобы увидеть маршрут.') : (note.dataset.routeNote || 'Километраж по Яндекс Картам от центра Нижнегорского.');
     buttons.forEach(({element,index:i}) => element.setAttribute('aria-pressed',String(i === index)));
     markers.slice(1).forEach((marker,i) => marker.setAttribute('aria-pressed',String(i + 1 === index)));
     drawRoute();
   }
-  if (moveFocus) title.focus();
+  if (moveFocus) title.focus({preventScroll:true});
 }
 
 new ResizeObserver(drawRoute).observe(stage);
 
+(() => {
+  const form = document.querySelector('.estimate-form');
+  const weights = document.getElementById('estimate-weight');
+  const result = document.getElementById('estimate-result');
+  const error = document.getElementById('estimate-error');
+  const placeholder = document.getElementById('estimate-placeholder');
+  const currency = new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:0});
+  const ratePerKm = 130;
+
+  function clear() {
+    result.hidden = true;
+    placeholder.hidden = false;
+    error.hidden = true;
+  }
+  form.addEventListener('input',clear);
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const selection = document.querySelector('.city[aria-pressed="true"]');
+    const city = deliveryData.cities.find(({name}) => name === selection?.textContent);
+    if (!city) {
+      error.hidden = false;
+      return;
+    }
+    const weight = weights.valueAsNumber;
+    if (!Number.isFinite(weight) || weight < 3) return;
+    error.hidden = true;
+    document.getElementById('estimate-destination').textContent = city.name;
+    document.getElementById('estimate-km').textContent = city.distance + ' км';
+    const roundTripKm = city.distance * 2;
+    const deliveryPrice = roundTripKm * ratePerKm;
+    document.getElementById('estimate-round-trip').textContent = roundTripKm + ' км';
+    document.getElementById('estimate-price').textContent = currency.format(deliveryPrice);
+    document.getElementById('estimate-per-ton').textContent = currency.format(deliveryPrice / weight);
+    placeholder.hidden = true;
+    result.hidden = false;
+  });
+  const mapTitle = document.getElementById('map-title');
+  new MutationObserver(clear).observe(mapTitle,{childList:true});
+})();
 })();

@@ -221,9 +221,41 @@
       <div class="shell">
         <div class="section-intro">
           <h2 id="delivery-title">Доставка по Крыму</h2>
-          <p>Автомобильные маршруты из Нижнегорского</p>
+          <p>Автомобильная доставка угля со склада МБМ</p>
         </div>
         <section class="atlas" aria-label="Маршруты доставки по Крыму">
+          <section class="directory" aria-labelledby="destinations-title">
+            <h2 id="destinations-title">Куда доставить</h2>
+            <div class="city-grid" id="city-grid"></div>
+            <div class="delivery">
+              <p id="map-note" data-route-note="Расстояние до центра города." data-overview-note="Расстояние до центра города.">Расстояние до центра города.</p>
+            </div>
+            <section class="estimate" aria-label="Расчёт стоимости">
+              <form class="estimate-form">
+                <div class="estimate-fields">
+                  <label>Объём, т
+                    <input id="estimate-weight" type="number" min="3" value="3" step="0.1" required>
+                  </label>
+                  <button class="estimate-submit" type="submit">Рассчитать</button>
+                </div>
+                <p id="estimate-error" class="estimate-error" role="status" hidden>Выберите город доставки.</p>
+              </form>
+              <aside class="estimate-result" aria-live="polite">
+                <h2>Оценка доставки</h2>
+                <div class="estimate-output">
+                <p id="estimate-placeholder" class="estimate-note">Выберите город и укажите объём.</p>
+                <dl id="estimate-result" hidden>
+                  <div><dt>Куда</dt><dd id="estimate-destination"></dd></div>
+                  <div><dt>Расстояние в одну сторону</dt><dd id="estimate-km"></dd></div>
+                  <div><dt>Полный рейс туда и обратно</dt><dd id="estimate-round-trip"></dd></div>
+                  <div><dt>Доставка за один рейс</dt><dd class="estimate-price" id="estimate-price"></dd></div>
+                  <div><dt>На тонну при одном рейсе</dt><dd id="estimate-per-ton"></dd></div>
+                </dl>
+                </div>
+                <p class="estimate-note">Тариф 130&nbsp;₽ за километр полного рейса.<br>Менеджер подтвердит машину, число рейсов и&nbsp;возможность подъезда.</p>
+              </aside>
+            </section>
+          </section>
           <figure class="map" aria-label="Интерактивная карта">
             <div class="map-head">
               <p class="map-title" id="map-title" aria-live="polite" tabindex="-1">Склад <span>·</span> Нижнегорский</p>
@@ -246,15 +278,6 @@
               <span>Схемы маршрутов · <a href="https://yandex.ru/maps/">Яндекс Карты</a></span>
             </figcaption>
           </figure>
-          <section class="directory" aria-labelledby="destinations-title">
-            <h2 id="destinations-title">Города доставки</h2>
-            <button class="city-toggle" type="button" aria-expanded="false" aria-controls="city-grid"><span aria-hidden="true">☰</span> Города доставки</button>
-            <div class="city-grid" id="city-grid"></div>
-            <div class="delivery">
-              <p class="rate"><span>Стоимость доставки</span><strong>По телефону</strong></p>
-              <p id="map-note">Выберите город, чтобы увидеть маршрут.</p>
-            </div>
-          </section>
         </section>
       </div>
     </section>
